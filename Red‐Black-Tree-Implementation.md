@@ -24,8 +24,9 @@ Each node in a Red-Black Tree is assigned one of two colors: **Red** or **Black*
 1. Every node is either **Red** or **Black**.
 2. The **root node** is always **Black**.
 3. **Red nodes cannot have Red children** (no two consecutive Red nodes).
-4. Every path from a given node to its descendant **NULL (or NIL) nodes** must contain the **same number of Black nodes**.
-5. Every leaf node (NULL or NIL node) is considered **Black**.
+4. Every path from a given node to its descendant **NIL nodes** must contain the **same number of Black nodes**.
+5. Every leaf node (NIL node) is considered **Black**.
+
 
 To enforce these rules, most implementations use a **NIL node** at leaf positions. However, in **STL-style implementations**, we use `nullptr` for leaf nodes while maintaining a **special NIL node** for tracking the first, last, and root nodes.
 
@@ -39,7 +40,7 @@ To enforce these rules, most implementations use a **NIL node** at leaf position
   - **Parent node of the root** (helps in tree balancing).
   - **Left child of the first node**.
   - **Right child of itself (loopback)**.
-- **Leaf nodes**: Regular leaf nodes do **not** use NIL but instead point to `nullptr` (which is considered **Black**).
+- **Leaf nodes**: From now on(02.19), leaf node use only **NIL**
 
 This design helps satisfy Red-Black Tree properties while maintaining an efficient STL-style implementation. Additionally, this structure facilitates easier iterator operations. 
 
